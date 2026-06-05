@@ -1,0 +1,24 @@
+name: C C++ CI to Windows Exe
+
+on:
+  push:
+    branches: [ "main" ]  # 当有代码提交到 main 分支时自动触发编译
+  workflow_dispatch:      # 允许你在网页上手动点击按钮触发编译
+
+jobs:
+  build:
+    runs-on: windows-latest  # 让 GitHub 启动一台最新的 Windows 服务器
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4  # 把你的 main.c 下载到这台服务器上
+
+    - name: Compile C code
+      run: |
+        # 使用 Windows 服务器自带的 gcc 编译器进行编译
+        gcc main.c -o MyProgram.exe
+
+    - name: Upload Exe Artifact
+      uses: actions/upload-artifact@v4  # 把生成的 exe 收集起来供你下载
+      with:
+   
